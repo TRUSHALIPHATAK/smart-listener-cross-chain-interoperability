@@ -209,7 +209,7 @@ export class EvmSourceAdapter {
         const currentBlock = await this.provider.getBlockNumber();
         if (currentBlock > this.lastProcessedBlock) {
           const fromBlock = this.lastProcessedBlock + 1;
-          const toBlock   = Math.min(currentBlock, fromBlock + 999); // batch max 1000
+          const toBlock   = Math.min(currentBlock, fromBlock + 9); // batch max 10
 
           const eventName = SOURCE_MODE === "sepolia" ? "Deposited" : "TransactionSent";
           const sentEvents = await this.contract.queryFilter(

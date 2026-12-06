@@ -99,8 +99,8 @@ export async function getSepoliaEscrowStatus(): Promise<SepoliaEscrowStatus> {
     const bytecode = await provider.getCode(address);
     const escrow = new ethers.Contract(address, SEPOLIA_ESCROW_ABI, provider);
     const [requiredVotes, listenerCount] = await Promise.all([
-      escrow.requiredVotes(),
-      escrow.listenerCount(),
+     escrow.getFunction("requiredVotes")(),
+     escrow.getFunction("listenerCount")(),
     ]);
     const validationError = validateSepoliaEscrowMetadata(
       address, networkChainId, bytecode, BigInt(requiredVotes), BigInt(listenerCount),

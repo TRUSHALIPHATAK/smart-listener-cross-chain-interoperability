@@ -136,11 +136,14 @@ export const SEPOLIA_LISTENER_MNEMONIC = SOURCE_MODE === "sepolia"
   ? optional("SEPOLIA_LISTENER_MNEMONIC", "")
   : EXECUTOR_MNEMONIC;
 
-if (!EXECUTOR_MNEMONIC) {
-  throw new Error("EXECUTOR_MNEMONIC must be set outside the isolated local Hardhat environment");
-}
-if (!OWNER_MNEMONIC) {
-  throw new Error("OWNER_MNEMONIC must be set outside the isolated local Hardhat environment");
+if (SOURCE_MODE !== "sepolia") {
+  if (!EXECUTOR_MNEMONIC) {
+    throw new Error("EXECUTOR_MNEMONIC must be set outside the isolated local Hardhat environment");
+  }
+
+  if (!OWNER_MNEMONIC) {
+    throw new Error("OWNER_MNEMONIC must be set outside the isolated local Hardhat environment");
+  }
 }
 
 // Settlement timing:

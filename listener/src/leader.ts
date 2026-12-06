@@ -1,4 +1,6 @@
+
 import { LISTENER_IDS, ListenerId } from "./types";
+import { SOURCE_MODE } from "./config";
 
 export const LEADER_ROUND_SECONDS = Number(process.env.LEADER_ROUND_SECONDS ?? 30);
 
@@ -11,6 +13,10 @@ export function leaderRound(nowMs = Date.now()): number {
 }
 
 export function currentLeader(nowMs = Date.now()): ListenerId {
+  if (SOURCE_MODE === "sepolia") {
+    return "A";
+  }
+
   return leaderForRound(leaderRound(nowMs));
 }
 
